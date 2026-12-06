@@ -1,379 +1,1135 @@
-<!--
-* @Author                : Robert Huang<56649783@qq.com>
-* @CreatedDate           : 2024-12-09 17:36:00
-* @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2025-01-27 22:52:24
-* @FilePath              : MerBleueSite/index2.html
-* @CopyRight             : MerBleueAviation
--->
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <link href="./img/logo.ico" rel="icon">
-  <link href="./img/logo.ico" rel="apple-touch-icon">
-
-  <link href="./css/materialicons.css" rel="stylesheet" type="text/css">
-  <link href="./css/quasar.prod.css" rel="stylesheet" type="text/css">
-  <link href="./css/style.css" rel="stylesheet" type="text/css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mer Bleue Aviation Ltd. | Aviation Asset Management, Technical Advisory & USM Supply</title>
+  <meta name="description" content="Mer Bleue Aviation Ltd. — ASA-100 Certified aviation asset management, aircraft & engine technical advisory, redelivery management, and global USM component solutions headquartered in Ottawa, Canada." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#06101E',
+              900: '#081629',
+              800: '#0F2542',
+              700: '#17365E',
+            },
+            aviation: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+    }
+    .hero-grid-bg {
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(217, 119, 6, 0.10), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+  </style>
 </head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-aviation-600 selection:text-white">
 
-<body>
-  <script src="./js/vue@3.5.13/vue.global.prod.js"></script>
-  <script src="./js/vue-i18n@11.0.1/vue-i18n.global.prod.js"></script>
-  <script src="./js/vue-i18n@11.0.1/en-US.js"></script>
-  <script src="./js/vue-i18n@11.0.1/zh-CN.js"></script>
-  <script src="./js/quasar-umd@2.15.1/quasar.umd.prod.js"></script>
-  <script src="./js/lottie-player.js"></script>
-
-  <div id="q-app">
-    <q-layout view="lHh lpr lFf" container style="height: 100vh" @scroll="scroll">
-      <!-- header -->
-      <q-header :style="headerBgColor">
-        <q-toolbar class="justify-between" style="height:44px; padding-left: 40px;">
-          <q-btn dense flat round size="sm" class="q-mr-xs" @click="goTo('#home')">
-            <q-avatar dense>
-              <q-img src="./img/logo.png"></q-img>
-            </q-avatar>
-          </q-btn>
-          <q-toolbar-title>
-            <span class="main-text-color">{{ $t('COMPANY_NAME') }}</span>
-          </q-toolbar-title>
-          <q-tabs v-model="menu" inline-label class="main-text-color">
-            <q-tab name="about" no-caps :label="$t('MENU_ABOUT')" @click="goTo('#about')"></q-tab>
-            <q-tab name="services" no-caps :label="$t('MENU_SERVICES')" @click="goTo('#services')"></q-tab>
-            <q-tab name="works" no-caps :label="$t('MENU_WORKS')" @click="goTo('#works')"></q-tab>
-            <q-tab name="team" no-caps :label="$t('MENU_TEAM')" @click="goTo('#team')"></q-tab>
-            <q-tab name="contact" no-caps :label="$t('MENU_CONTACT')" @click="goTo('#contact')"></q-tab>
-          </q-tabs>
-          <q-select dense borderless emit-value map-options options-dense v-model="language" :options="langOptions"
-            option-label="label" option-value="value" @update:model-value="changeLanguage">
-            <template #prepend>
-              <q-icon :name="'img:./img/'+ language + '.svg'"></q-icon>
-            </template>
-            <template #selected-item="{ opt }">
-              <span class="main-text-color">{{ opt.label }}</span>
-            </template>
-          </q-select>
-        </q-toolbar>
-      </q-header>
-
-      <div class="row q-pa-none q-gutter-sm justify-center" style="margin-top: 44px;">
-        <!-- carousel -->
-        <div class="col-12" id="home">
-          <q-carousel animated infinite autoplay navigation arrows v-model="carousel_slide"
-            transition-prev="slide-right" transition-next="slide-left" @mouseenter="autoplay = false"
-            @mouseleave="autoplay = true">
-            <q-carousel-slide name="1" img-src="./img/carousel_1.png">
-              <div class="absolute-bottom custom-caption">
-                <div class="text-h2 text-white">{{ $t('WELCOME_TO_COMPANY', {company:$t('COMPANY_NAME')} ) }}</div>
-              </div>
-            </q-carousel-slide>
-            <q-carousel-slide name="2" img-src="./img/carousel_2.png">
-              <div class="absolute-bottom custom-caption">
-                <div class="text-h2 text-white">{{ $t('WELCOME_TO_COMPANY', {company:$t('COMPANY_NAME')} ) }}</div>
-              </div>
-            </q-carousel-slide>
-          </q-carousel>
-        </div>
-
-        <!-- About -->
-        <div class="col-10 q-pa-lg" id="about">
-          <q-card flat style="background-color: transparent;">
-            <q-card-section>
-              <div class="text-h4">{{ $t('ABOUT_TITLE') }}</div>
-            </q-card-section>
-            <q-card-section>
-              <div class="text-h5 main-text-color">{{ $t('ABOUT_CONTENT', {company:$t('COMPANY_NAME')} ) }}</div>
-            </q-card-section>
-          </q-card>
-        </div>
-
-        <!-- Services -->
-        <div class="col-10 text-center text-h4 main-text-color q-pa-md" id="services" style="padding-top: 50px;">
-          {{ $t('SERVICE_TITLE') }}
-        </div>
-        <div class="col-10 row q-col-gutter-lg justify-center">
-          <div v-for="(item,index) in services" :key="index"
-            class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-4 flex justify-center">
-            <q-intersection transition="slide-up" transition-duration="2000" once>
-              <img :id="uid()" :src="'./img/services/' + item.img + '.png'" @mouseover="zoomIn"
-                @mouseleave="zoomOut"></img>
-              <q-card flat style="background-color: transparent;">
-                <q-card-section>
-                  <div class="text-h6 main-text-color">{{ $t(item.title) }}</div>
-                  <div class="text-subtitle2" v-for="subTitle in item.subTitles">{{ $t(subTitle.title) }}</div>
-                </q-card-section>
-              </q-card>
-            </q-intersection>
-          </div>
-
-        </div>
-
-        <!-- Works -->
-        <div class="col-10 text-center text-h4 main-text-color q-pa-md" id="works" style="padding-top: 50px;">
-          {{ $t('WORKS_TITLE') }}
-        </div>
-        <div class="col-10 row justify-center q-pa-none">
-          <div v-for="(item,index) in works" :key="index" class="image-container">
-            <q-intersection transition="slide-up" transition-duration="2000" once>
-              <img :id="uid()" :src="'./img/works/service-' + item.index + '.jpg'" style="height: 300px;"
-                @mouseover="zoomIn" @mouseleave="zoomOut"></img>
-              <div class="hover-text">{{ item.title }}</div>
-            </q-intersection>
-          </div>
-        </div>
-
-        <!-- Resources -->
-        <div class="col-10 text-center text-h4 main-text-color q-pa-md" id="works" style="padding-top: 50px;">
-          {{ $t('RESOURCE_TITLE') }}
-        </div>
-        <div class="col-10 row justify-center q-pa-none">
-          <div v-for="n in 27" :key="index" class="q-pa-md">
-              <img :id="uid()" :src="'./img/resources/resource-' + n + '.png'" style="height: 20px;"
-                @mouseover="zoomIn" @mouseleave="zoomOut"></img>
-          </div>
-        </div>
-
-        <!-- Team -->
-        <div class="col-10 text-center text-h4 main-text-color q-pa-md" id="team" style="padding-top: 50px;">
-          {{ $t('TEAM_TITLE') }}
-        </div>
-        <q-list class="col-10 flex justify-center">
-          <q-item>
-            <q-intersection transition="slide-up" transition-duration="2000" once>
-              <div class="main-text-color text-h5">{{ $t('TEAM_DESC_1') }}</div>
-            </q-intersection>
-          </q-item>
-          <q-item>
-            <q-intersection transition="slide-up" transition-duration="4000" once>
-              <div class="main-text-color text-h5">{{ $t('TEAM_DESC_2') }}</div>
-            </q-intersection>
-          </q-item>
-          <q-item>
-            <q-intersection transition="slide-up" transition-duration="6000" once>
-              <div class="main-text-color text-h5">{{ $t('TEAM_DESC_3') }}</div>
-            </q-intersection>
-          </q-item>
-          <q-item>
-            <q-intersection transition="slide-up" transition-duration="8000" once>
-              <div class="main-text-color text-h5">{{ $t('TEAM_DESC_4') }}</div>
-            </q-intersection>
-          </q-item>
-        </q-list>
-
-        <!-- Contact -->
-        <div class="col-10 text-center text-h4 main-text-color q-pa-md" id="contact" style="padding-top: 50px;">
-          {{ $t('CONTACT_TITLE') }}
-        </div>
-        <div class="col-10 row">
-          <div class="col-12 col-sm-4 q-pa-md text-center">
-            <q-icon name="location_on" size="40px" color="indigo"></q-icon>
-            <q-card flat style="background-color: transparent;">
-              <q-card-section>
-                <div class="main-text-color">{{ $t('CONTACT_LOCATION') }}</div>
-              </q-card-section>
-              <q-card-section>
-                <p>533 Pontheiu Circle, Ottawa, K1W 0N4, Canada</p>
-              </q-card-section>
-            </q-card>
-          </div>
-          <div class="col-12 col-sm-4 q-pa-md text-center">
-            <q-icon name="mail" size="40px" color="green"></q-icon>
-            <q-card flat style="background-color: transparent;">
-              <q-card-section>
-                <div class="main-text-color">{{ $t('CONTACT_EMAIL') }}</div>
-              </q-card-section>
-              <q-card-section>
-                <p>wei.tang@merbeleueaviation.com</p>
-              </q-card-section>
-            </q-card>
-          </div>
-          <div class="col-12 col-sm-4 q-pa-md text-center">
-            <q-icon name="call" size="40px" color="deep-purple"></q-icon>
-            <q-card flat style="background-color: transparent;">
-              <q-card-section>
-                <div class="main-text-color">{{ $t('CONTACT_PHONE') }}</div>
-              </q-card-section>
-              <q-card-section>
-                <p>&#43;1 613 769 6684</p>
-              </q-card-section>
-            </q-card>
-          </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="col-12" style="background-color: white;height: 2px;"></div>
-        <div class="col-10">
-          <q-toolbar>
-            <a href="index.html">
-              <img src="./img/logo.png" style="height: 60px;">
-            </a>
-            <span class="text-h5 main-text-color">Mer Bleue Aviation
-              <div class="text-h6">Think what you think!</div>
-            </span>
-            <q-toolbar-title>
-              <span class="q-pa-md q-gutter-sm text-center">
-                {{ $t('USEFUL_LINKS') }}
-                <a href="https://www.faa.gov"><q-btn flat label="FAA"></q-btn></a>
-                <a href="https://www.easa.europa.eu/home"><q-btn flat label="EASA"></q-btn></a>
-                <a href="https://amos.caac.gov.cn/#/home"><q-btn flat label="CAAC"></q-btn></a>
-                <a href="https://www.boing.com"><q-btn flat label="Boeing"></q-btn></a>
-                <a href="https://www.airbus.com"><q-btn flat label="Airbus"></q-btn></a>
-                <a href="https://www.comac.com"><q-btn flat label="Comac"></q-btn></a>
-              </span>
-            </q-toolbar-title>
-            <img src="./img/footer-bg.png" style="height: 200px;">
-          </q-toolbar>
-          <div class="main-text-color text-center">© Copyright <strong><span>{{ $t('COMPANY_NAME') }}</span></strong>.
-            All Rights Reserved</div>
-        </div>
+  <!-- ==================== TOP ACCREDITATION BAR ==================== -->
+  <div class="bg-navy-950 text-slate-300 border-b border-slate-800/80 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center text-amber-400 font-semibold">
+          <svg class="w-3.5 h-3.5 mr-1.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          <span data-i18n="top_accred">ASA Active Member • ASA-100 Certified (FAA AC 00-56 Accreditation)</span>
+        </span>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <span class="hidden md:inline text-slate-400">Ottawa, Ontario, Canada (CBCA #1175022-4)</span>
       </div>
-    </q-layout>
+      <div class="flex items-center space-x-4">
+        <a href="mailto:wei.tang@merbeleueaviation.com" class="hover:text-white transition-colors font-mono text-[11px]">wei.tang@merbeleueaviation.com</a>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <a href="tel:+16137696684" class="hidden sm:inline hover:text-white transition-colors font-mono text-[11px]">+1 613 769 6684</a>
+      </div>
+    </div>
   </div>
 
+  <!-- ==================== STICKY HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center space-x-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-aviation-500 to-navy-700 border border-aviation-400/30 flex items-center justify-center shadow-lg shadow-aviation-600/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
+              MER BLEUE <span class="text-aviation-400">AVIATION</span>
+            </div>
+            <div class="text-[10px] tracking-[0.18em] text-slate-400 uppercase mt-1 font-medium" data-i18n="brand_sub">
+              Asset Management &bull; Technical Advisory &bull; USM
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-white transition-colors" data-i18n="nav_about">About Us</a>
+          <a href="#services" class="hover:text-white transition-colors" data-i18n="nav_services">Core Capabilities</a>
+          <a href="#quality" class="hover:text-white transition-colors" data-i18n="nav_quality">ASA-100 Quality</a>
+          <a href="#partners" class="hover:text-white transition-colors" data-i18n="nav_partners">Global Partners</a>
+          <a href="#contact" class="hover:text-white transition-colors" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + CTA + Mobile Menu Button -->
+        <div class="flex items-center space-x-3">
+          <div class="inline-flex rounded-lg bg-navy-800 p-1 border border-slate-700" role="group" aria-label="Language Switcher">
+            <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 text-xs font-bold rounded-md bg-aviation-600 text-white transition-all">
+              EN
+            </button>
+            <button type="button" id="btn-lang-zh" onclick="setLanguage('zh')" class="px-2.5 py-1.5 text-xs font-bold rounded-md text-slate-300 hover:text-white transition-all">
+              中文
+            </button>
+          </div>
+
+          <a href="#inquiry" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-aviation-600 hover:bg-aviation-500 text-white shadow-md shadow-aviation-600/25 transition-all" data-i18n="nav_cta">
+            Send Inquiry / RFQ
+          </a>
+
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-navy-800 focus:outline-none" aria-label="Open Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
+      <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800" data-i18n="nav_about">About Us</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800" data-i18n="nav_services">Core Capabilities</a>
+      <a href="#quality" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800" data-i18n="nav_quality">ASA-100 Quality</a>
+      <a href="#partners" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800" data-i18n="nav_partners">Global Partners</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800" data-i18n="nav_contact">Contact</a>
+      <div class="pt-2">
+        <a href="#inquiry" onclick="closeMobileMenu()" class="block w-full text-center px-4 py-3 rounded-xl text-sm font-semibold bg-aviation-600 text-white" data-i18n="nav_cta">Send Inquiry / RFQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative bg-navy-900 hero-grid-bg text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Executive Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span data-i18n="hero_badge">ASA MEMBER &bull; ASA-100 QUALITY CERTIFIED (FAA AC 00-56)</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight leading-[1.15] text-white" data-i18n="hero_title">
+            Maximizing Commercial Lifecycle Value of Aircraft &amp; Engine Assets
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+            Headquartered in Ottawa, Canada, Mer Bleue Aviation Ltd. is a premier aviation asset management, technical consulting, and certified USM component solutions provider serving airlines, lessors, and MROs worldwide.
+          </p>
+
+          <!-- Primary & Secondary CTA -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#inquiry" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-bold bg-aviation-600 hover:bg-aviation-500 text-white shadow-lg shadow-aviation-600/30 transition-all">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="hero_cta_primary">Initiate Inquiry / Submit RFQ</span>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-all">
+              <span data-i18n="hero_cta_secondary">Explore Core Capabilities</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Executive Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-navy-800/85 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-aviation-400" data-i18n="hero_card_header">INTEGRATED AVIATION SOLUTIONS</span>
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 text-xs font-mono font-bold border border-amber-400/20">ASA-100</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start space-x-3.5">
+                <div class="w-9 h-9 rounded-lg bg-aviation-500/15 text-aviation-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white" data-i18n="hero_feat1_title">Technical Advisory &amp; Redelivery</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed" data-i18n="hero_feat1_desc">Pre-purchase inspections (PPI), C/D-Check oversight, back-to-birth records, and lease return representation.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3.5">
+                <div class="w-9 h-9 rounded-lg bg-aviation-500/15 text-aviation-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white" data-i18n="hero_feat2_title">Aircraft &amp; Engine Asset Management</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed" data-i18n="hero_feat2_desc">A320 &amp; B737 narrowbody fleets, CFM56 &amp; V2500 engines, APUs, landing gear, and teardown monetization.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3.5">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white" data-i18n="hero_feat3_title">ASA-100 Certified USM Supply</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed" data-i18n="hero_feat3_desc">100% traceable Used Serviceable Material (USM), engine components, and airframe parts under FAA AC 00-56.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics Bar -->
+      <div class="mt-14 pt-8 border-t border-slate-800/90 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+          <div class="text-lg sm:text-xl font-extrabold text-amber-400 font-mono">ASA-100</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="metric_1">FAA AC 00-56 Accredited Quality System</div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+          <div class="text-lg sm:text-xl font-extrabold text-white font-mono">A320 / B737</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="metric_2">CFM56 &amp; V2500 Fleet &amp; Engine Expertise</div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+          <div class="text-lg sm:text-xl font-extrabold text-aviation-400 font-mono">3 CONTINENTS</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="metric_3">Asia, Europe &amp; North America Clientele</div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+          <div class="text-lg sm:text-xl font-extrabold text-white font-mono">OTTAWA, CA</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="metric_4">Canadian Corporate Headquarters</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT US SECTION ==================== -->
+  <section id="about" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="text-xs font-bold uppercase tracking-widest text-aviation-600" data-i18n="about_kicker">ABOUT MER BLEUE AVIATION</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight" data-i18n="about_title">
+            Premier Aviation Asset Management, Technical Consulting &amp; Component Solutions
+          </h2>
+          <p class="text-slate-600 leading-relaxed" data-i18n="about_p1">
+            Mer Bleue Aviation Ltd. is a premier aviation asset management, technical consulting, and component solutions provider headquartered in Canada. Guided by rigorous operational standards and deep industry expertise, we specialize in maximizing the commercial lifecycle value of commercial aircraft and engine assets worldwide.
+          </p>
+          <p class="text-slate-600 leading-relaxed" data-i18n="about_p2">
+            As an active member of the Aviation Suppliers Association (ASA) and fully certified under the ASA-100 Quality System Standard (FAA AC 00-56 Accreditation), Mer Bleue Aviation operates at the highest levels of quality assurance, full traceability, and regulatory compliance across every transaction.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase" data-i18n="about_box1_label">Quality Accreditation</div>
+              <div class="text-sm font-bold text-navy-900 mt-1" data-i18n="about_box1_val">ASA Member &bull; ASA-100 Certified</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase" data-i18n="about_box2_label">Corporate Headquarters</div>
+              <div class="text-sm font-bold text-navy-900 mt-1">533 Ponthieu Circle, Ottawa, ON, Canada</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-gradient-to-br from-navy-900 to-navy-800 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden border border-slate-700">
+            <div class="relative z-10 space-y-5">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider" data-i18n="about_card_tag">
+                LIFECYCLE VALUE &amp; COMPLIANCE
+              </div>
+              <h3 class="text-xl font-bold leading-snug" data-i18n="about_card_heading">
+                End-to-End Stewardship Across Every Phase of the Aviation Asset Lifecycle
+              </h3>
+              <ul class="space-y-3 text-sm text-slate-300">
+                <li class="flex items-start space-x-2.5">
+                  <svg class="w-5 h-5 text-aviation-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span data-i18n="about_li1"><strong class="text-white">Risk Mitigation for Investors &amp; Lessors:</strong> Independent technical due diligence, valuations, and physical/record audits.</span>
+                </li>
+                <li class="flex items-start space-x-2.5">
+                  <svg class="w-5 h-5 text-aviation-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span data-i18n="about_li2"><strong class="text-white">Seamless Lease Transitions:</strong> On-site MRO workscope management, AD/SB compliance, and acceptance flight representation.</span>
+                </li>
+                <li class="flex items-start space-x-2.5">
+                  <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span data-i18n="about_li3"><strong class="text-white">ASA-100 Certified USM Supply:</strong> 100% traceable engine and airframe components backed by certified airworthiness release tags.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOUR CORE CAPABILITIES & SERVICES ==================== -->
+  <section id="services" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <div class="text-xs font-bold uppercase tracking-widest text-aviation-600" data-i18n="serv_kicker">CORE CAPABILITIES &amp; SERVICES</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mt-2" data-i18n="serv_title">
+          Four Integrated Pillars of Aviation Excellence
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="serv_subtitle">
+          From technical due diligence and on-site lease redelivery management to narrowbody asset trading and ASA-100 certified USM distribution.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Pillar 1: Aircraft & Engine Transaction Technical Advisory -->
+        <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-aviation-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-slate-400">01 / TECHNICAL ADVISORY</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-3" data-i18n="p1_title">
+              Aircraft &amp; Engine Transaction Technical Advisory
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p1_desc">
+              We deliver end-to-end technical oversight for commercial aircraft and engine trading, leasing, and financing transactions. Our technical team safeguards asset value and mitigates risk for buyers, lessors, and aviation investors.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p1_b1">Comprehensive Pre-Purchase Inspections (PPI) &amp; borescope evaluations</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p1_b2">Independent technical due diligence &amp; commercial asset valuations</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p1_b3">Detailed physical condition &amp; technical records audits for buyers and lessors</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <a href="#inquiry" onclick="presetInquiryType('Technical Advisory & PPI')" class="inline-flex items-center text-xs font-bold text-aviation-600 hover:text-aviation-700">
+              <span data-i18n="pillar_cta">Request Technical Advisory Consultation</span>
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Aircraft Transition & Redelivery Management -->
+        <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-aviation-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-slate-400">02 / REDELIVERY &amp; TRANSITION</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-3" data-i18n="p2_title">
+              Aircraft Transition &amp; Redelivery Management
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p2_desc">
+              Robust, hands-on on-site management during complex aircraft lease redelivery and operator transition phases, ensuring full compliance with strict lease return conditions.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p2_b1">Full physical and structural inspection oversight (C-Check, D-Check, NDT verification)</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p2_b2">Back-to-birth technical records management, trace verification, and AD/SB compliance auditing</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p2_b3">Workscope development, MRO oversight, and acceptance flight representation</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <a href="#inquiry" onclick="presetInquiryType('Aircraft Redelivery Management')" class="inline-flex items-center text-xs font-bold text-aviation-600 hover:text-aviation-700">
+              <span data-i18n="pillar_cta2">Discuss Redelivery / Transition Support</span>
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Aviation Asset Management & Trading -->
+        <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-aviation-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-slate-400">03 / ASSET TRADING &amp; LEASING</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-3" data-i18n="p3_title">
+              Aviation Asset Management &amp; Trading
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p3_desc">
+              We actively manage, lease, and trade commercial narrowbody aircraft, engines, and major assemblies—unlocking hidden equity in mid-life and maturing aviation assets.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p3_b1">Commercial narrowbody aircraft platforms (Airbus A320 &amp; Boeing B737 families)</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p3_b2">Engine assets (CFM56 &amp; V2500 series), APUs, and landing gear shipsets</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-aviation-600 mt-2 shrink-0"></span>
+                <span data-i18n="p3_b3">Green-time engine monetization, ACMI/OperAM positioning, and teardown/part-out management</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <a href="#inquiry" onclick="presetInquiryType('Asset Trading / Leasing')" class="inline-flex items-center text-xs font-bold text-aviation-600 hover:text-aviation-700">
+              <span data-i18n="pillar_cta3">Connect on Asset Trading &amp; Leasing</span>
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 4: USM & Global Parts Trading -->
+        <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-amber-600">04 / ASA-100 USM SUPPLY</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-3" data-i18n="p4_title">
+              USM &amp; Global Parts Trading
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p4_desc">
+              Backed by our ASA-100 quality system, Mer Bleue Aviation is a trusted global supplier of High-Quality Used Serviceable Material (USM), engine components, and airframe parts for airlines and MROs.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 shrink-0"></span>
+                <span data-i18n="p4_b1">Certified Used Serviceable Material (USM), engine LRUs, and airframe components</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 shrink-0"></span>
+                <span data-i18n="p4_b2">100% full traceability and dual/triple airworthiness release tags (FAA 8130-3 / EASA Form 1 / TCCA Form One)</span>
+              </li>
+              <li class="flex items-start space-x-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 shrink-0"></span>
+                <span data-i18n="p4_b3">Rapid RFQ response, AOG expediting, and cross-border North America to Asia/Europe fulfillment</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <a href="#inquiry" onclick="presetInquiryType('USM / Parts RFQ')" class="inline-flex items-center text-xs font-bold text-amber-700 hover:text-amber-800">
+              <span data-i18n="pillar_cta4">Submit a Parts / USM RFQ</span>
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ASA-100 QUALITY & ACCREDITATION SECTION ==================== -->
+  <section id="quality" class="py-20 bg-navy-950 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-widest mb-3" data-i18n="qual_kicker">
+          ASA-100 QUALITY SYSTEM &amp; TRACEABILITY
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="qual_title">
+          Accredited Quality Assurance &amp; Full Regulatory Compliance
+        </h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base" data-i18n="qual_subtitle">
+          As an active Aviation Suppliers Association (ASA) member certified under ASA-100 (FAA Advisory Circular 00-56 Accreditation), every part and technical record undergoes rigorous verification.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-navy-900/90 border border-amber-500/30 rounded-2xl p-6">
+          <div class="text-xs font-mono font-bold text-amber-400 mb-2">ASA-100 / FAA AC 00-56</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="qual1_title">ASA Accredited Distributor</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="qual1_desc">
+            Independently audited quality management system compliant with FAA AC 00-56 civil aviation parts distributor accreditation standards.
+          </p>
+        </div>
+
+        <div class="bg-navy-900/90 border border-slate-800 rounded-2xl p-6">
+          <div class="text-xs font-mono font-bold text-aviation-400 mb-2">8130-3 / FORM 1</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="qual2_title">Authorized Release Tags</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="qual2_desc">
+            Full compliance with FAA Form 8130-3, EASA Form 1, and Transport Canada Form One airworthiness release certification.
+          </p>
+        </div>
+
+        <div class="bg-navy-900/90 border border-slate-800 rounded-2xl p-6">
+          <div class="text-xs font-mono font-bold text-aviation-400 mb-2">BACK-TO-BIRTH</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="qual3_title">Complete Trace &amp; LLP Logs</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="qual3_desc">
+            Verified TSN/CSN and TSO/CSO operational histories, OEM/MRO teardown reports, and Non-Incident Statements (NIS).
+          </p>
+        </div>
+
+        <div class="bg-navy-900/90 border border-slate-800 rounded-2xl p-6">
+          <div class="text-xs font-mono font-bold text-aviation-400 mb-2">AD / SB &amp; NDT</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="qual4_title">Technical Audit Integrity</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="qual4_desc">
+            Strict Airworthiness Directive (AD) &amp; Service Bulletin (SB) status verification and Part 145 shop test reporting.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRUSTED GLOBAL PARTNERS & TRACK RECORD ==================== -->
+  <section id="partners" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <div class="text-xs font-bold uppercase tracking-widest text-aviation-600" data-i18n="part_kicker">TRUSTED GLOBAL PARTNERS &amp; TRACK RECORD</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mt-2" data-i18n="part_title">
+          Proven Collaborations Across Asia, Europe &amp; North America
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="part_subtitle">
+          Mer Bleue Aviation serves a global clientele spanning major airlines, leading MROs, and tier-one asset owners, backed by a proven track record with industry leaders.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Partner 1: YTO Cargo Airlines -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center px-2.5 py-1 rounded-md bg-aviation-50 text-aviation-700 text-xs font-bold mb-4" data-i18n="part1_region">
+              CHINA &bull; CARGO AIRLINE
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900">YTO Cargo Airlines</h3>
+            <p class="text-xs text-slate-500 mt-0.5 font-medium" data-i18n="part1_sub">Hangzhou, China</p>
+          </div>
+          <p class="text-xs text-slate-600 mt-4 pt-4 border-t border-slate-100 leading-relaxed" data-i18n="part1_desc">
+            Technical support, fleet asset solutions, and certified component supply chain collaboration.
+          </p>
+        </div>
+
+        <!-- Partner 2: SR Technics -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center px-2.5 py-1 rounded-md bg-aviation-50 text-aviation-700 text-xs font-bold mb-4" data-i18n="part2_region">
+              SWITZERLAND &bull; GLOBAL MRO
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900">SR Technics</h3>
+            <p class="text-xs text-slate-500 mt-0.5 font-medium" data-i18n="part2_sub">Zurich, Switzerland</p>
+          </div>
+          <p class="text-xs text-slate-600 mt-4 pt-4 border-t border-slate-100 leading-relaxed" data-i18n="part2_desc">
+            Engine MRO technical coordination, component sourcing, and traceable aviation asset programs.
+          </p>
+        </div>
+
+        <!-- Partner 3: myTECHNIC -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center px-2.5 py-1 rounded-md bg-aviation-50 text-aviation-700 text-xs font-bold mb-4" data-i18n="part3_region">
+              TURKEY &bull; AIRFRAME &amp; ENGINE MRO
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900">myTECHNIC</h3>
+            <p class="text-xs text-slate-500 mt-0.5 font-medium" data-i18n="part3_sub">Istanbul, Turkey</p>
+          </div>
+          <p class="text-xs text-slate-600 mt-4 pt-4 border-t border-slate-100 leading-relaxed" data-i18n="part3_desc">
+            Heavy maintenance transition oversight, airframe redelivery support, and USM component supply.
+          </p>
+        </div>
+
+        <!-- Partner 4: Global Aircraft Lessors & Operators -->
+        <div class="bg-navy-900 text-white rounded-2xl p-6 border border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold mb-4" data-i18n="part4_region">
+              ASIA-PACIFIC &amp; EUROPE
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="part4_title">Tier-One Lessors &amp; Regional Operators</h3>
+            <p class="text-xs text-slate-400 mt-0.5 font-medium" data-i18n="part4_sub">Global Aviation Network</p>
+          </div>
+          <p class="text-xs text-slate-300 mt-4 pt-4 border-t border-slate-800 leading-relaxed" data-i18n="part4_desc">
+            Pre-purchase technical advisory, lease return management, and narrowbody fleet asset trading.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & DIRECT INQUIRY / RFQ SECTION ==================== -->
+  <section id="contact" class="py-20 bg-white">
+    <div id="inquiry" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Left: Corporate & Accreditation Details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-aviation-600" data-i18n="contact_kicker">CONNECT WITH US</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2" data-i18n="contact_title">
+              Aviation Desk &amp; Direct Inquiry
+            </h2>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="contact_subtitle">
+              Whether you require a USM part quotation, pre-purchase technical inspection, lease redelivery management, or asset trading consultation, our team responds promptly.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Quality Certification Highlight -->
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start space-x-3.5">
+              <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-amber-800 uppercase" data-i18n="contact_cert_label">Quality Certification</div>
+                <div class="text-sm font-bold text-navy-900 mt-0.5" data-i18n="contact_cert_val">ASA Member | ASA-100 Certified (FAA AC 00-56 Accreditation)</div>
+              </div>
+            </div>
+
+            <!-- Headquarters -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start space-x-3.5">
+              <div class="w-10 h-10 rounded-lg bg-navy-900 text-aviation-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-500 uppercase" data-i18n="contact_addr_label">Corporate Headquarters</div>
+                <div class="text-sm font-bold text-navy-900 mt-0.5">Mer Bleue Aviation Ltd.</div>
+                <div class="text-sm text-slate-600">533 Ponthieu Circle, Ottawa, ON K1W 0N4, Canada</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">Federal Corp. CBCA #1175022-4</div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start space-x-3.5">
+              <div class="w-10 h-10 rounded-lg bg-navy-900 text-aviation-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-500 uppercase" data-i18n="contact_email_label">Direct Email Desk</div>
+                <a href="mailto:wei.tang@merbeleueaviation.com" class="text-sm font-bold text-aviation-600 hover:underline mt-0.5 block font-mono">
+                  wei.tang@merbeleueaviation.com
+                </a>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start space-x-3.5">
+              <div class="w-10 h-10 rounded-lg bg-navy-900 text-aviation-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-500 uppercase" data-i18n="contact_phone_label">Direct Phone / 24/7 AOG</div>
+                <a href="tel:+16137696684" class="text-sm font-bold text-navy-900 hover:text-aviation-600 mt-0.5 block font-mono">
+                  +1 613 769 6684
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Inquiry / RFQ Submission Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <h3 class="text-xl font-extrabold text-navy-900" data-i18n="rfq_form_title">Direct Business Inquiry &amp; RFQ Form</h3>
+              <span class="text-xs font-mono text-aviation-600 font-semibold">wei.tang@merbeleueaviation.com</span>
+            </div>
+
+            <form id="rfq-form" onsubmit="handleRfqSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" data-i18n="lbl_company">Company Name *</label>
+                  <input type="text" id="rfq-company" required placeholder="Airline / Lessor / MRO" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-aviation-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" data-i18n="lbl_contact_person">Contact Person *</label>
+                  <input type="text" id="rfq-contact-name" required placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-aviation-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" data-i18n="lbl_email">Work Email *</label>
+                  <input type="email" id="rfq-email" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-aviation-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" data-i18n="lbl_scope">Inquiry Category</label>
+                  <select id="rfq-scope" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-aviation-500">
+                    <option value="USM / Parts RFQ">USM &amp; Global Parts RFQ</option>
+                    <option value="Technical Advisory & PPI">Aircraft / Engine Technical Advisory &amp; PPI</option>
+                    <option value="Aircraft Redelivery Management">Aircraft Transition &amp; Redelivery Management</option>
+                    <option value="Asset Trading / Leasing">Aviation Asset Management &amp; Trading</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" data-i18n="lbl_priority">Urgency</label>
+                  <select id="rfq-priority" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-aviation-500">
+                    <option value="Routine">Routine</option>
+                    <option value="Critical">Critical (24–48h)</option>
+                    <option value="AOG">AOG — Aircraft On Ground</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-bold text-slate-700 uppercase" data-i18n="lbl_parts">Project Scope / Part Numbers &amp; Quantities *</label>
+                  <button type="button" onclick="clearRfqParts()" class="text-xs text-slate-500 hover:text-red-600" data-i18n="btn_clear">Clear</button>
+                </div>
+                <textarea id="rfq-parts" rows="5" required placeholder="Specify aircraft/engine model (e.g., A320 / B737NG / CFM56 / V2500), technical advisory scope, or Part Numbers & quantities required..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-aviation-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center space-x-2">
+                <svg class="w-4 h-4 text-aviation-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span data-i18n="btn_submit_rfq">Send Inquiry / RFQ to wei.tang@merbeleueaviation.com</span>
+              </button>
+            </form>
+
+            <!-- Confirmation Message Box -->
+            <div id="rfq-confirmation" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+              <div class="flex items-start space-x-3">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div class="w-full">
+                  <div class="font-bold" id="rfq-conf-title">Opening your email app to send inquiry...</div>
+                  <p class="text-xs text-emerald-800 mt-1" id="rfq-conf-body"></p>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <a id="rfq-mailto-link" href="#" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800" data-i18n="btn_open_mail">
+                      Open Mail App
+                    </a>
+                    <a id="rfq-gmail-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800" data-i18n="btn_open_gmail">
+                      Open in Gmail Web
+                    </a>
+                    <button type="button" onclick="copyRfqSummary()" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-100" data-i18n="btn_copy_rfq">
+                      Copy Inquiry Details
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800/80">
+        <div>
+          <div class="text-lg font-extrabold text-white tracking-tight">
+            MER BLEUE <span class="text-aviation-400">AVIATION</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed max-w-sm" data-i18n="footer_desc">
+            Premier aviation asset management, technical consulting, aircraft redelivery management, and ASA-100 certified USM component solutions headquartered in Ottawa, Canada.
+          </p>
+        </div>
+
+        <div class="text-xs space-y-2">
+          <div class="text-white font-bold uppercase tracking-wider mb-2" data-i18n="footer_nav">Quick Navigation</div>
+          <div class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="#about" class="hover:text-white" data-i18n="nav_about">About Us</a>
+            <a href="#services" class="hover:text-white" data-i18n="nav_services">Core Capabilities</a>
+            <a href="#quality" class="hover:text-white" data-i18n="nav_quality">ASA-100 Quality</a>
+            <a href="#partners" class="hover:text-white" data-i18n="nav_partners">Global Partners</a>
+            <a href="#inquiry" class="hover:text-white" data-i18n="nav_cta">Send Inquiry / RFQ</a>
+          </div>
+        </div>
+
+        <div class="text-xs space-y-1.5">
+          <div class="text-white font-bold uppercase tracking-wider mb-2" data-i18n="footer_corp">Accreditations &amp; Registration</div>
+          <p class="text-amber-400 font-semibold">ASA Member &bull; ASA-100 Certified (FAA AC 00-56)</p>
+          <p>Mer Bleue Aviation Ltd. &bull; CBCA #1175022-4</p>
+          <p>533 Ponthieu Circle, Ottawa, ON K1W 0N4, Canada</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>&copy; <span id="copyright-year">2026</span> Mer Bleue Aviation Ltd. All Rights Reserved.</div>
+        <div data-i18n="footer_compliance">Primary Scope: Aircraft/Engine Technical Advisory | Redelivery Management | Asset Trading &amp; USM Supply Chain</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: BILINGUAL ENGINE & DIRECT EMAIL INQUIRY ==================== -->
   <script>
-    const i18n = VueI18n.createI18n({
-      legacy: false,
-      missingWarn: true,
-      fallbackWarn: true,
-      fallbackLocale: 'enUS',
-      messages: {
-        'enUS': enUS,
-        'zhCN': zhCN
+    const translations = {
+      en: {
+        top_accred: 'ASA Active Member • ASA-100 Certified (FAA AC 00-56 Accreditation)',
+        brand_sub: 'Asset Management • Technical Advisory • USM',
+        nav_about: 'About Us',
+        nav_services: 'Core Capabilities',
+        nav_quality: 'ASA-100 Quality',
+        nav_partners: 'Global Partners',
+        nav_contact: 'Contact',
+        nav_cta: 'Send Inquiry / RFQ',
+        hero_badge: 'ASA MEMBER • ASA-100 QUALITY CERTIFIED (FAA AC 00-56)',
+        hero_title: 'Maximizing Commercial Lifecycle Value of Aircraft & Engine Assets',
+        hero_subtitle: 'Headquartered in Ottawa, Canada, Mer Bleue Aviation Ltd. is a premier aviation asset management, technical consulting, and certified USM component solutions provider serving airlines, lessors, and MROs worldwide.',
+        hero_cta_primary: 'Initiate Inquiry / Submit RFQ',
+        hero_cta_secondary: 'Explore Core Capabilities',
+        hero_card_header: 'INTEGRATED AVIATION SOLUTIONS',
+        hero_feat1_title: 'Technical Advisory & Redelivery',
+        hero_feat1_desc: 'Pre-purchase inspections (PPI), C/D-Check oversight, back-to-birth records, and lease return representation.',
+        hero_feat2_title: 'Aircraft & Engine Asset Management',
+        hero_feat2_desc: 'A320 & B737 narrowbody fleets, CFM56 & V2500 engines, APUs, landing gear, and teardown monetization.',
+        hero_feat3_title: 'ASA-100 Certified USM Supply',
+        hero_feat3_desc: '100% traceable Used Serviceable Material (USM), engine components, and airframe parts under FAA AC 00-56.',
+        metric_1: 'FAA AC 00-56 Accredited Quality System',
+        metric_2: 'CFM56 & V2500 Fleet & Engine Expertise',
+        metric_3: 'Asia, Europe & North America Clientele',
+        metric_4: 'Canadian Corporate Headquarters',
+        about_kicker: 'ABOUT MER BLEUE AVIATION',
+        about_title: 'Premier Aviation Asset Management, Technical Consulting & Component Solutions',
+        about_p1: 'Mer Bleue Aviation Ltd. is a premier aviation asset management, technical consulting, and component solutions provider headquartered in Canada. Guided by rigorous operational standards and deep industry expertise, we specialize in maximizing the commercial lifecycle value of commercial aircraft and engine assets worldwide.',
+        about_p2: 'As an active member of the Aviation Suppliers Association (ASA) and fully certified under the ASA-100 Quality System Standard (FAA AC 00-56 Accreditation), Mer Bleue Aviation operates at the highest levels of quality assurance, full traceability, and regulatory compliance across every transaction.',
+        about_box1_label: 'Quality Accreditation',
+        about_box1_val: 'ASA Member • ASA-100 Certified',
+        about_box2_label: 'Corporate Headquarters',
+        about_card_tag: 'LIFECYCLE VALUE & COMPLIANCE',
+        about_card_heading: 'End-to-End Stewardship Across Every Phase of the Aviation Asset Lifecycle',
+        about_li1: '<strong class="text-white">Risk Mitigation for Investors & Lessors:</strong> Independent technical due diligence, valuations, and physical/record audits.',
+        about_li2: '<strong class="text-white">Seamless Lease Transitions:</strong> On-site MRO workscope management, AD/SB compliance, and acceptance flight representation.',
+        about_li3: '<strong class="text-white">ASA-100 Certified USM Supply:</strong> 100% traceable engine and airframe components backed by certified airworthiness release tags.',
+        serv_kicker: 'CORE CAPABILITIES & SERVICES',
+        serv_title: 'Four Integrated Pillars of Aviation Excellence',
+        serv_subtitle: 'From technical due diligence and on-site lease redelivery management to narrowbody asset trading and ASA-100 certified USM distribution.',
+        p1_title: 'Aircraft & Engine Transaction Technical Advisory',
+        p1_desc: 'We deliver end-to-end technical oversight for commercial aircraft and engine trading, leasing, and financing transactions. Our technical team safeguards asset value and mitigates risk for buyers, lessors, and aviation investors.',
+        p1_b1: 'Comprehensive Pre-Purchase Inspections (PPI) & borescope evaluations',
+        p1_b2: 'Independent technical due diligence & commercial asset valuations',
+        p1_b3: 'Detailed physical condition & technical records audits for buyers and lessors',
+        pillar_cta: 'Request Technical Advisory Consultation',
+        p2_title: 'Aircraft Transition & Redelivery Management',
+        p2_desc: 'Robust, hands-on on-site management during complex aircraft lease redelivery and operator transition phases, ensuring full compliance with strict lease return conditions.',
+        p2_b1: 'Full physical and structural inspection oversight (C-Check, D-Check, NDT verification)',
+        p2_b2: 'Back-to-birth technical records management, trace verification, and AD/SB compliance auditing',
+        p2_b3: 'Workscope development, MRO oversight, and acceptance flight representation',
+        pillar_cta2: 'Discuss Redelivery / Transition Support',
+        p3_title: 'Aviation Asset Management & Trading',
+        p3_desc: 'We actively manage, lease, and trade commercial narrowbody aircraft, engines, and major assemblies—unlocking hidden equity in mid-life and maturing aviation assets.',
+        p3_b1: 'Commercial narrowbody aircraft platforms (Airbus A320 & Boeing B737 families)',
+        p3_b2: 'Engine assets (CFM56 & V2500 series), APUs, and landing gear shipsets',
+        p3_b3: 'Green-time engine monetization, ACMI/OperAM positioning, and teardown/part-out management',
+        pillar_cta3: 'Connect on Asset Trading & Leasing',
+        p4_title: 'USM & Global Parts Trading',
+        p4_desc: 'Backed by our ASA-100 quality system, Mer Bleue Aviation is a trusted global supplier of High-Quality Used Serviceable Material (USM), engine components, and airframe parts for airlines and MROs.',
+        p4_b1: 'Certified Used Serviceable Material (USM), engine LRUs, and airframe components',
+        p4_b2: '100% full traceability and dual/triple airworthiness release tags (FAA 8130-3 / EASA Form 1 / TCCA Form One)',
+        p4_b3: 'Rapid RFQ response, AOG expediting, and cross-border North America to Asia/Europe fulfillment',
+        pillar_cta4: 'Submit a Parts / USM RFQ',
+        qual_kicker: 'ASA-100 QUALITY SYSTEM & TRACEABILITY',
+        qual_title: 'Accredited Quality Assurance & Full Regulatory Compliance',
+        qual_subtitle: 'As an active Aviation Suppliers Association (ASA) member certified under ASA-100 (FAA Advisory Circular 00-56 Accreditation), every part and technical record undergoes rigorous verification.',
+        qual1_title: 'ASA Accredited Distributor',
+        qual1_desc: 'Independently audited quality management system compliant with FAA AC 00-56 civil aviation parts distributor accreditation standards.',
+        qual2_title: 'Authorized Release Tags',
+        qual2_desc: 'Full compliance with FAA Form 8130-3, EASA Form 1, and Transport Canada Form One airworthiness release certification.',
+        qual3_title: 'Complete Trace & LLP Logs',
+        qual3_desc: 'Verified TSN/CSN and TSO/CSO operational histories, OEM/MRO teardown reports, and Non-Incident Statements (NIS).',
+        qual4_title: 'Technical Audit Integrity',
+        qual4_desc: 'Strict Airworthiness Directive (AD) & Service Bulletin (SB) status verification and Part 145 shop test reporting.',
+        part_kicker: 'TRUSTED GLOBAL PARTNERS & TRACK RECORD',
+        part_title: 'Proven Collaborations Across Asia, Europe & North America',
+        part_subtitle: 'Mer Bleue Aviation serves a global clientele spanning major airlines, leading MROs, and tier-one asset owners, backed by a proven track record with industry leaders.',
+        part1_region: 'CHINA • CARGO AIRLINE',
+        part1_sub: 'Hangzhou, China',
+        part1_desc: 'Technical support, fleet asset solutions, and certified component supply chain collaboration.',
+        part2_region: 'SWITZERLAND • GLOBAL MRO',
+        part2_sub: 'Zurich, Switzerland',
+        part2_desc: 'Engine MRO technical coordination, component sourcing, and traceable aviation asset programs.',
+        part3_region: 'TURKEY • AIRFRAME & ENGINE MRO',
+        part3_sub: 'Istanbul, Turkey',
+        part3_desc: 'Heavy maintenance transition oversight, airframe redelivery support, and USM component supply.',
+        part4_region: 'ASIA-PACIFIC & EUROPE',
+        part4_title: 'Tier-One Lessors & Regional Operators',
+        part4_sub: 'Global Aviation Network',
+        part4_desc: 'Pre-purchase technical advisory, lease return management, and narrowbody fleet asset trading.',
+        contact_kicker: 'CONNECT WITH US',
+        contact_title: 'Aviation Desk & Direct Inquiry',
+        contact_subtitle: 'Whether you require a USM part quotation, pre-purchase technical inspection, lease redelivery management, or asset trading consultation, our team responds promptly.',
+        contact_cert_label: 'Quality Certification',
+        contact_cert_val: 'ASA Member | ASA-100 Certified (FAA AC 00-56 Accreditation)',
+        contact_addr_label: 'Corporate Headquarters',
+        contact_email_label: 'Direct Email Desk',
+        contact_phone_label: 'Direct Phone / 24/7 AOG',
+        rfq_form_title: 'Direct Business Inquiry & RFQ Form',
+        lbl_company: 'Company Name *',
+        lbl_contact_person: 'Contact Person *',
+        lbl_email: 'Work Email *',
+        lbl_scope: 'Inquiry Category',
+        lbl_priority: 'Urgency',
+        lbl_parts: 'Project Scope / Part Numbers & Quantities *',
+        btn_clear: 'Clear',
+        btn_submit_rfq: 'Send Inquiry / RFQ to wei.tang@merbeleueaviation.com',
+        btn_open_mail: 'Open Mail App',
+        btn_open_gmail: 'Open in Gmail Web',
+        btn_copy_rfq: 'Copy Inquiry Details',
+        footer_desc: 'Premier aviation asset management, technical consulting, aircraft redelivery management, and ASA-100 certified USM component solutions headquartered in Ottawa, Canada.',
+        footer_nav: 'Quick Navigation',
+        footer_corp: 'Accreditations & Registration',
+        footer_compliance: 'Primary Scope: Aircraft/Engine Technical Advisory | Redelivery Management | Asset Trading & USM Supply Chain'
+      },
+      zh: {
+        top_accred: '国际航空供应商协会 (ASA) 活跃会员 • ASA-100 质量体系认证 (FAA AC 00-56)',
+        brand_sub: '航空资产管理 • 技术咨询 • USM 航材供应',
+        nav_about: '关于我们',
+        nav_services: '核心业务板块',
+        nav_quality: 'ASA-100 质量认证',
+        nav_partners: '全球合作伙伴',
+        nav_contact: '联系我们',
+        nav_cta: '发送咨询 / RFQ 询价',
+        hero_badge: 'ASA 协会会员 • ASA-100 质量体系认证 (FAA AC 00-56)',
+        hero_title: '全方位提升商用飞机与发动机资产全生命周期商业价值',
+        hero_subtitle: 'Mer Bleue Aviation Ltd. 总部位于加拿大首都渥太华，是一家领先的航空资产管理、技术咨询及认证二手可用航材（USM）综合解决方案提供商，服务全球航空公司、租赁商及 MRO 维修单位。',
+        hero_cta_primary: '发起业务咨询 / 提交 RFQ',
+        hero_cta_secondary: '浏览四大核心业务',
+        hero_card_header: '全周期航空资产与供应链方案',
+        hero_feat1_title: '飞机/发动机技术咨询与退租管理',
+        hero_feat1_desc: '购前技术检查（PPI）、C/D 检驻场监管、全生命周期履历（Back-to-Birth）审计及退租验飞代表服务。',
+        hero_feat2_title: '航空资产管理与交易',
+        hero_feat2_desc: '专注 A320 与 B737 窄体机机队、CFM56 与 V2500 发动机、APU、起落架管理及拆解价值变现。',
+        hero_feat3_title: 'ASA-100 认证 USM 全球航材供应',
+        hero_feat3_desc: '严格遵循 FAA AC 00-56 质量体系标准，提供 100% 完整适航追溯的可用航材（USM）与发动机部件。',
+        metric_1: 'FAA AC 00-56 认证航材质量体系',
+        metric_2: '专注 A320/B737 及 CFM56/V2500 平台',
+        metric_3: '服务覆盖亚洲、欧洲与北美主流航企',
+        metric_4: '加拿大首都渥太华联邦注册总部',
+        about_kicker: '关于 MER BLEUE AVIATION',
+        about_title: '领先的航空资产管理、技术咨询与航材解决方案提供商',
+        about_p1: 'Mer Bleue Aviation Ltd. 总部设于加拿大，是业界领先的航空资产管理、技术咨询与航材解决方案提供商。凭借严谨的运营标准与深厚的行业专业积淀，我们致力于在全球范围内最大化商用飞机与航空发动机资产的商业全生命周期价值。',
+        about_p2: '作为国际航空供应商协会（ASA）的活跃会员，并全面通过 ASA-100 质量体系标准认证（FAA AC 00-56 认证），Mer Bleue Aviation 在每一项业务中均执行最高等级的质量保证、全流程适航追溯与法规合规标准。',
+        about_box1_label: '国际质量体系认证',
+        about_box1_val: 'ASA 会员 • ASA-100 认证 (FAA AC 00-56)',
+        about_box2_label: '公司总部地址',
+        about_card_tag: '资产增值与合规保障',
+        about_card_heading: '贯穿航空资产全生命周期的端到端专业管家服务',
+        about_li1: '<strong class="text-white">为投资者与租赁商规避风险：</strong>提供独立的技术尽职调查、资产估值以及实物与技术档案深度审计。',
+        about_li2: '<strong class="text-white">无缝衔接飞机退租与转场：</strong>驻场 MRO 工作包（Workscope）管控、AD/SB 合规审核及退租验收试飞代表。',
+        about_li3: '<strong class="text-white">ASA-100 认证 USM 供应链：</strong>提供 100% 完整履历追溯的发动机与机体部件，配备权威适航放行证书。',
+        serv_kicker: '核心业务与服务能力',
+        serv_title: '四大核心业务支柱',
+        serv_subtitle: '涵盖飞机与发动机交易技术咨询、飞机退租与转场管理、窄体机与发动机资产管理交易，以及 ASA-100 认证 USM 全球航材贸易。',
+        p1_title: '飞机与发动机交易技术咨询',
+        p1_desc: '为商用飞机及航空发动机的买卖、租赁与融资交易提供端到端全流程技术监管。我们的技术专家团队通过严谨核查保障资产价值，为买家、租赁公司及航空投资者有效控制交易风险。',
+        p1_b1: '全面的购前技术检查（PPI）与发动机孔探（Borescope）评估',
+        p1_b2: '独立技术尽职调查与商用航空资产价值评估',
+        p1_b3: '面向买家与租赁方的飞机/发动机实物状态及技术档案深度审计',
+        pillar_cta: '咨询交易技术顾问服务',
+        p2_title: '飞机转场与退租管理',
+        p2_desc: '在复杂的飞机租赁退租（Redelivery）及运营商转场（Transition）阶段提供强有力的驻场项目管理，确保飞机状态与档案完全满足严苛的退租条件要求。',
+        p2_b1: '全方位的实物与结构定检驻场监管（C检、D检、无损探伤 NDT 核验）',
+        p2_b2: '全生命周期（Back-to-Birth）技术档案管理、履历追溯核查及 AD/SB 适航指令合规审计',
+        p2_b3: '维修工作包（Workscope）制定、MRO 维修过程监管及退租验收飞行（Acceptance Flight）代表',
+        pillar_cta2: '洽谈退租与转场管理支持',
+        p3_title: '航空资产管理与交易',
+        p3_desc: '我们积极管理、租赁和交易主流商用窄体飞机、发动机及核心大部件，通过精细化运营策略充分释放中老龄成熟航空资产的潜在商业价值。',
+        p3_b1: '商用窄体客机/货机平台（空客 A320 系列及波音 B737 系列）',
+        p3_b2: '航空发动机资产（CFM56 及 V2500 系列）、辅助动力装置（APU）及起落架整套资产',
+        p3_b3: '发动机剩余绿时间（Green-time）商业变现、ACMI/OperAM 运力配置及整机拆解（Teardown/Part-out）管理',
+        pillar_cta3: '联系航空资产交易与租赁团队',
+        p4_title: 'USM 与全球航材贸易',
+        p4_desc: '依托公司 ASA-100 质量管理体系，Mer Bleue Aviation 是全球众多 MRO 维修单位与航空公司信赖的高品质二手可用航材（USM）、发动机部件及机体零组件供应商。',
+        p4_b1: '经过严格认证的高品质二手可用航材（USM）、发动机组件及机体零部件',
+        p4_b2: '100% 完整履历追溯，配备权威适航放行证书（FAA 8130-3 / EASA Form 1 / TCCA Form One）',
+        p4_b3: '快速响应全球 RFQ 询价、AOG 紧急航材保障及北美至亚洲、欧洲高效跨境交付',
+        pillar_cta4: '发送 USM / 航材采购询价 (RFQ)',
+        qual_kicker: 'ASA-100 质量体系与适航追溯',
+        qual_title: '国际权威认证的质量保证与全流程法规合规',
+        qual_subtitle: '作为国际航空供应商协会（ASA）活跃会员并通过 ASA-100（FAA AC 00-56 咨询通告认证）审核，我们交付的每一项航材与技术记录均经过严格核验。',
+        qual1_title: 'ASA-100 认证航材分销商',
+        qual1_desc: '通过独立第三方审核的质量管理体系，完全符合美国联邦航空局 FAA AC 00-56 民用航材分销商认证标准。',
+        qual2_title: '权威适航放行证书',
+        qual2_desc: '严格提供 FAA Form 8130-3、欧盟 EASA Form 1 及加拿大 TCCA Form One 适航放行标签。',
+        qual3_title: '全生命周期追溯与时寿记录',
+        qual3_desc: '核验完整的 TSN/CSN 与 TSO/CSO 运行履历、原厂/维修站拆解报告及无事故声明（NIS）。',
+        qual4_title: '技术审计与测试合规',
+        qual4_desc: '严格核查适航指令（AD）与服务通告（SB）执行状态，提供 Part 145 持证维修单位台架测试报告。',
+        part_kicker: '全球合作伙伴与成功案例',
+        part_title: '与亚洲、欧洲及北美行业领军企业的深度合作',
+        part_subtitle: 'Mer Bleue Aviation 服务覆盖亚洲、欧洲和北美的主要航空公司、顶级 MRO 维修企业及一线航空资产所有者，拥有卓越的行业合作记录。',
+        part1_region: '中国 • 航空货运公司',
+        part1_sub: '中国 · 杭州',
+        part1_desc: '提供专业技术支持、机队资产方案及认证航材供应链深度合作。',
+        part2_region: '瑞士 • 全球顶级发动机与航线 MRO',
+        part2_sub: '瑞士 · 苏黎世',
+        part2_desc: '发动机 MRO 技术协调、核心部件采购及可追溯航空资产项目合作。',
+        part3_region: '土耳其 • 知名机体与发动机 MRO',
+        part3_sub: '土耳其 · 伊斯坦布尔',
+        part3_desc: '大修转场驻场监管、飞机退租技术支持及 USM 航材供应保障。',
+        part4_region: '亚太及欧洲市场',
+        part4_title: '全球一线飞机租赁商与支线/干线运营商',
+        part4_sub: '全球航空合作网络',
+        part4_desc: '购前技术尽职调查、飞机退租管理及窄体机机队资产交易合作。',
+        contact_kicker: '联系我们',
+        contact_title: '航空业务直通车与在线咨询',
+        contact_subtitle: '无论您需要 USM 航材报价、飞机/发动机购前技术检查（PPI）、退租管理还是资产交易合作，我们的团队都将第一时间为您响应。',
+        contact_cert_label: '质量体系资质',
+        contact_cert_val: 'ASA 会员 | ASA-100 质量体系认证 (FAA AC 00-56 认证)',
+        contact_addr_label: '公司总部地址',
+        contact_email_label: '官方业务与询价邮箱',
+        contact_phone_label: '直线电话 / 24小时 AOG 热线',
+        rfq_form_title: '在线业务咨询与 RFQ 询价表单',
+        lbl_company: '公司名称 *',
+        lbl_contact_person: '联系人姓名 *',
+        lbl_email: '企业工作邮箱 *',
+        lbl_scope: '咨询业务类别',
+        lbl_priority: '紧急程度',
+        lbl_parts: '项目需求详情 / 件号与数量 *',
+        btn_clear: '清空',
+        btn_submit_rfq: '直接发送邮件至 wei.tang@merbeleueaviation.com',
+        btn_open_mail: '打开默认邮箱客户端发送',
+        btn_open_gmail: '在 Gmail 网页版中打开并发送',
+        btn_copy_rfq: '一键复制咨询/询价内容',
+        footer_desc: '总部位于加拿大渥太华的航空资产管理、技术咨询、飞机退租管理及 ASA-100 认证 USM 航材综合解决方案提供商。',
+        footer_nav: '快速导航',
+        footer_corp: '资质认证与企业注册',
+        footer_compliance: '主营范围：飞机/发动机技术咨询 | 退租与转场管理 | 航空资产交易与 USM 供应链'
       }
-    })
-    const { t } = i18n.global
+    };
 
-    Quasar.useMeta({
-      title: t('COMPANY_NAME'),
-      meta: {
-        keywords: { name: 'keywords', content: t('META_KEYWORDS') },
-        description: { name: 'description', content: t('META_DESCRIPTION', { company: t('COMPANY_NAME') }) },
+    let currentLang = 'en';
+    let lastGeneratedRfqText = '';
+
+    function clearRfqParts() {
+      document.getElementById('rfq-parts').value = '';
+    }
+
+    function presetInquiryType(category) {
+      const select = document.getElementById('rfq-scope');
+      if (select) {
+        select.value = category;
       }
-    })
+    }
 
-    const app = Vue.createApp({
-      setup() {
-        // header background color
-        const headerBgColor = Vue.ref("background-color: transparent;")
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
 
-        // Languages -->>
-        const language = Vue.ref(Quasar.Cookies.get('lang') || 'enUS')
-        i18n.global.locale.value = language.value
-        //Quasar.lang.set(Quasar.lang[language.value]);
-
-        // services
-        const services = Vue.ref([
-          {
-            title: 'SERVICE_1_TITLE', img: 'technical_consultation',
-            subTitles: [
-              { title: 'SERVICE_1_SUBTITLE_1' },
-              { title: 'SERVICE_1_SUBTITLE_2' },
-              { title: 'SERVICE_1_SUBTITLE_3' },
-            ]
-          },
-          {
-            title: 'SERVICE_2_TITLE', img: 'material',
-            subTitles: [
-              { title: 'SERVICE_2_SUBTITLE_1' },
-              { title: 'SERVICE_2_SUBTITLE_2' }
-            ]
-          },
-          {
-            title: 'SERVICE_3_TITLE', img: 'aviation_system',
-            subTitles: [
-              { title: 'SERVICE_3_SUBTITLE_1' },
-              { title: 'SERVICE_3_SUBTITLE_2' }
-            ]
-          },
-        ])
-
-        // services counts
-        const serviceCounts = Vue.ref([
-          { text: 'SERVICE_COUNT_TITLE_1', icon: 'hive', color: 'indigo', targetVal: 86 },
-          { text: 'SERVICE_COUNT_TITLE_2', icon: 'school', color: 'deep-purple', targetVal: 5 },
-          { text: 'SERVICE_COUNT_TITLE_3', icon: 'published_with_changes', color: 'purple', targetVal: 5 },
-          { text: 'SERVICE_COUNT_TITLE_4', icon: 'handyman', color: 'pink', targetVal: 10 },
-          { text: 'SERVICE_COUNT_TITLE_5', icon: 'engineering', color: 'teal', targetVal: 25 },
-          { text: 'SERVICE_COUNT_TITLE_6', icon: 'groups', color: 'orange', targetVal: 10 },
-          { text: 'SERVICE_COUNT_TITLE_7', icon: 'interpreter_mode', color: 'green', targetVal: 1128 },
-        ])
-        function autoIncrementNumber(item) {
-          item.currentVal = 0
-          // const timer = setInterval(() => {
-          //   item.currentVal += 1; // 每次增加1
-          //   if (item.currentVal >= item.targetVal) {
-          //     clearInterval(timer);
-          //   }
-          // }, 100); // 每隔100毫秒增长一次
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
         }
+      });
 
-        // works
-        const works = Vue.ref([
-          { index: 1, title: 'PCF Project' },
-          { index: 2, title: 'PCF Project' },
-          { index: 3, title: 'BSI on site' },
-          { index: 4, title: 'BSI on site' },
-          { index: 5, title: 'CFM56-3 Training Engine' },
-          { index: 6, title: 'CFM56-3 Training Engine' },
-          { index: 7, title: 'CFM56-3 Training Engine' },
-          { index: 8, title: 'CFM56-3 Training Engine' },
-          { index: 9, title: 'CAAC CAD Analysis' }
-        ])
-
-        Vue.onMounted(() => {
-          // services counts
-          for (const element of serviceCounts.value) {
-            autoIncrementNumber(element);
-          }
-        })
-
-        return {
-          uid: Quasar.uid,
-          headerBgColor: headerBgColor,
-          scroll: (details) => {
-            headerBgColor.value = details.position > 50 ? 'background-color: white;' : 'background-color: transparent;'
-          },
-          menu: Vue.ref('about'),
-          carousel_slide: Vue.ref("1"),
-          autoplay: Vue.ref(true),
-          goTo: (url) => {
-            window.location.href = url
-          },
-          language,
-          langOptions: Vue.ref([
-            { label: '中文', value: 'zhCN' },
-            { label: 'English', value: 'enUS' }
-          ]),
-          changeLanguage: (lang) => {
-            i18n.global.locale.value = lang
-            //console.log(lang)
-            //Quasar.lang.set(Quasar.lang[lang]);
-            Quasar.Cookies.set('lang', lang, { path: '/', expires: 30 });
-          },
-          services: services,
-          serviceCounts: serviceCounts,
-          zoomIn: (evt) => {
-            document.getElementById(evt.target.id).classList.add('zoom')
-          },
-          zoomOut: (evt) => {
-            document.getElementById(evt.target.id).classList.remove('zoom')
-          },
-          works: works
-        }
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnZh = document.getElementById('btn-lang-zh');
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-md bg-aviation-600 text-white transition-all';
+        btnZh.className = 'px-2.5 py-1.5 text-xs font-bold rounded-md text-slate-300 hover:text-white transition-all';
+      } else {
+        btnZh.className = 'px-2.5 py-1.5 text-xs font-bold rounded-md bg-aviation-600 text-white transition-all';
+        btnEn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-md text-slate-300 hover:text-white transition-all';
       }
-    })
+    }
 
-    app.use(Quasar)
-    app.use(i18n)
-    app.mount('#q-app')
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    function handleRfqSubmit(event) {
+      event.preventDefault();
+      const company = document.getElementById('rfq-company').value.trim();
+      const contactName = document.getElementById('rfq-contact-name').value.trim();
+      const email = document.getElementById('rfq-email').value.trim();
+      const scope = document.getElementById('rfq-scope').value;
+      const priority = document.getElementById('rfq-priority').value;
+      const parts = document.getElementById('rfq-parts').value.trim();
+
+      const recipient = 'wei.tang@merbeleueaviation.com';
+      const subject = `[${scope} - ${priority}] ${company} (${contactName})`;
+      const body = [
+        `To: Mer Bleue Aviation Ltd. Desk`,
+        `Company: ${company}`,
+        `Contact Person: ${contactName}`,
+        `Work Email: ${email}`,
+        `Inquiry Category: ${scope}`,
+        `Urgency: ${priority}`,
+        ``,
+        `Project Scope / Part Numbers & Quantities:`,
+        `${parts}`,
+        ``,
+        `Sent via Mer Bleue Aviation Official Website`
+      ].join('\n');
+
+      lastGeneratedRfqText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+
+      const mailtoHref = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      document.getElementById('rfq-mailto-link').href = mailtoHref;
+      document.getElementById('rfq-gmail-link').href = gmailHref;
+
+      const confBox = document.getElementById('rfq-confirmation');
+      const confTitle = document.getElementById('rfq-conf-title');
+      const confBody = document.getElementById('rfq-conf-body');
+
+      if (currentLang === 'zh') {
+        confTitle.textContent = '正在为您调起邮箱客户端发送至 wei.tang@merbeleueaviation.com...';
+        confBody.textContent = '如果您的电脑未自动弹出邮件客户端，可直接点击下方“在 Gmail 网页版中打开并发送”或“一键复制咨询/询价内容”。';
+      } else {
+        confTitle.textContent = 'Opening your email app to send to wei.tang@merbeleueaviation.com...';
+        confBody.textContent = 'If your desktop email client did not launch automatically, click "Open in Gmail Web" or copy the formatted inquiry below.';
+      }
+
+      confBox.classList.remove('hidden');
+      window.location.href = mailtoHref;
+    }
+
+    function copyRfqSummary() {
+      if (!lastGeneratedRfqText) return;
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = lastGeneratedRfqText;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        const confTitle = document.getElementById('rfq-conf-title');
+        confTitle.textContent = currentLang === 'zh' ? '咨询/询价内容已成功复制到剪贴板！' : 'Inquiry Details Copied to Clipboard!';
+      } catch (err) {}
+      document.body.removeChild(tempTextArea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    });
   </script>
 </body>
-
 </html>
